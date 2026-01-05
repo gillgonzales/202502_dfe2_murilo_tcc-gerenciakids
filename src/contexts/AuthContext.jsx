@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext } from 'react';
 import authService from '../services/authService';
+import dbJson from '../db.json';
 
 const AuthContext = createContext();
 
@@ -17,15 +18,24 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     setLoading(true);
     try {
-      const response = await authService.login(email, password);
-
+      // const response = await authService.login(email, password);
+      //simulando o login
+      const response = {
+        data: {
+          accessToken: "OERCa1hodFJVNHZlczhSVw$H7pxna+JMYlotZu/J/gQsdeS/bsCt2+D9KWN0Ss55OM",
+          user: dbJson.users.find(u=>u.email==email)
+        }
+      }
+      debugger
       // json-server-auth retorna { accessToken, user }
       const { accessToken, user: userData } = response.data;
-
+      
       setToken(accessToken);
       setUser(userData);
       localStorage.setItem("ACCESS_TOKEN", accessToken);
       localStorage.setItem("USER", JSON.stringify(userData));
+
+      debugger
 
       return true;
     } catch (error) {
